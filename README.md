@@ -33,7 +33,31 @@ A production-style multi-agent customer support system for a fictional e-commerc
 - **AgentCore Memory** with a session-summary strategy and 7-day retention.
 - **Observability.** CloudWatch logging at INFO and X-Ray tracing at 100% sampling.
 
+## Deployment
+
+Everything below is live in AWS (`us-east-1`).
+
+### Three Knowledge Bases on S3 Vectors
+Each Knowledge Base uses Titan Text Embeddings v2, is backed by the stack's S3 Vectors bucket with its own index, and has a synced data source.
+
+| Returns (`returns-policy-index`) | Shipping (`shipping-policy-index`) | Warranty (`warranty-policy-index`) |
+|---|---|---|
+| ![Returns KB](screenshots/kb_returns.png) | ![Shipping KB](screenshots/kb_shipping.png) | ![Warranty KB](screenshots/kb_warranty.png) |
+
+### AgentCore Runtime
+The multi-agent system is deployed as `udacity_agentcore_runtime`, status Active.
+
+![AgentCore runtime](screenshots/agentcore_runtime_active.png)
+
 ## Results
+
+### End-to-end run: `python src/agent_orchestrator.py test`
+The orchestrator routes each request through the worker agents; every run publishes an X-Ray trace.
+
+![Test run start](screenshots/test_run_start.png)
+
+![Test run end](screenshots/test_run_end.png)
+
 
 ### Test suite: 120 / 120
 ![Test score](screenshots/test_score_120.png)
